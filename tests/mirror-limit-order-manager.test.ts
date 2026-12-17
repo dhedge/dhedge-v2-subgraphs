@@ -194,6 +194,19 @@ describe('MirrorLimitOrderManager', () => {
     assert.assertTrue(MirrorLimitOrder.load(SELL_ORDER + '1')!.minUsdcOut === null);
   });
 
+  test('a sell execution whose keeper call names the order twice leaves the terms empty', () => {
+    setSellOrder(100, 50);
+    failSellExecution();
+    const log = sellExecutedLog();
+    const otherUser = '2222222222222222222222222222222222222222';
+    log.transaction.input = Bytes.fromHexString(SELL_EXECUTION_CALL.replace(otherUser, USER.toHex().slice(2)));
+    handleLimitSellOrderExecuted(changetype<LimitSellOrderExecuted>(log));
+
+    assert.fieldEquals('MirrorLimitOrder', SELL_ORDER + '1', 'status', 'EXECUTED');
+    assert.fieldEquals('MirrorLimitOrder', SELL_ORDER + '1', 'executedAmount', '40');
+    assert.assertTrue(MirrorLimitOrder.load(SELL_ORDER + '1')!.minUsdcOut === null);
+  });
+
   test('a buy execution closes the order with the terms of its entry in the keeper call', () => {
     handleLimitBuyOrderSet(changetype<LimitBuyOrderSet>(orderLog(5000000, 50)));
     const log = mockLog(

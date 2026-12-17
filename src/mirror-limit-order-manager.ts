@@ -190,22 +190,26 @@ function setExecutionTerms(order: MirrorLimitOrder, event: ethereum.Event): void
   const decoded = ethereum.decode(isSell ? SELL_EXECUTIONS : BUY_EXECUTIONS, Bytes.fromUint8Array(input.subarray(4)));
   if (decoded === null) return;
 
+  let terms: ethereum.Tuple | null = null;
   const executions = decoded.toArray();
   for (let i = 0; i < executions.length; i++) {
     const execution = executions[i].toTuple();
     if (!execution[0].toAddress().equals(order.vault) || !execution[1].toAddress().equals(order.user)) continue;
+    // A safe batch can try an order more than once, and the log does not say which entry executed it.
+    if (terms !== null) return;
+    terms = execution;
+  }
+  if (terms === null) return;
 
-    if (isSell) {
-      order.minUsdcOut = execution[3].toBigInt();
-      order.bridgeFee = execution[4].toBigInt();
-      order.executionDeadline = execution[5].toBigInt();
-      order.nativeFee = execution[6].toBigInt();
-    } else {
-      order.minShares = execution[3].toBigInt();
-      order.executionDeadline = execution[4].toBigInt();
-      order.bridgeFeeBps = execution[5].toI32();
-    }
-    return;
+  if (isSell) {
+    order.minUsdcOut = terms[3].toBigInt();
+    order.bridgeFee = terms[4].toBigInt();
+    order.executionDeadline = terms[5].toBigInt();
+    order.nativeFee = terms[6].toBigInt();
+  } else {
+    order.minShares = terms[3].toBigInt();
+    order.executionDeadline = terms[4].toBigInt();
+    order.bridgeFeeBps = terms[5].toI32();
   }
 }
 
