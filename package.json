@@ -23,7 +23,8 @@
     "deploy:arbitrum": "yarn prepare:arbitrum && SLUG=dhedge/dhedge-v2-arbitrum env-cmd yarn deploy:hosted",
     "deploy:base": "yarn prepare:base && SLUG=dhedge-v2-base-mainnet env-cmd yarn deploy:studio",
     "deploy:mainnet": "yarn prepare:mainnet && SLUG=d-hedge-v-2-mainnet env-cmd yarn deploy:studio",
-    "deploy:hyperevm": "yarn prepare:hyperevm && SLUG=d-hedge-v-2-hyperevm env-cmd yarn deploy:studio"
+    "deploy:hyperevm": "yarn prepare:hyperevm && SLUG=d-hedge-v-2-hyperevm env-cmd yarn deploy:studio",
+    "deploy:mirror-arbitrum": "yarn prepare:mirror-arbitrum && SLUG=mirror-limit-orders-arbitrum env-cmd yarn deploy:studio"
   },
   "dependencies": {
     "@graphprotocol/graph-cli": "^0.98.1",
