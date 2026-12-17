@@ -1,0 +1,50 @@
+specVersion: 1.2.0
+schema:
+  file: ./schema.mirror.graphql
+dataSources:
+  - kind: ethereum
+    name: MirrorLimitOrderManager
+    network: arbitrum-one
+    source:
+      address: "0x2da4a226540Eef412939D3cb33dcF5a687C52792"
+      abi: MirrorLimitOrderManager
+      startBlock: 533642272
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - MirrorLimitOrder
+        - MirrorLimitOrderEvent
+        - MirrorLimitOrderManager
+        - MirrorLimitOrderKeeper
+        - MirrorAuthorizedCallerSet
+        - MirrorLimitSellOrderFeeSet
+        - MirrorOwnershipTransferred
+      abis:
+        - name: MirrorLimitOrderManager
+          file: ./abis/MirrorLimitOrderManager.json
+      eventHandlers:
+        - event: LimitSellOrderSet(indexed address,indexed address,(uint256,uint256,uint256,address,uint64))
+          handler: handleLimitSellOrderSet
+        - event: LimitSellOrderDeleted(indexed address,indexed address)
+          handler: handleLimitSellOrderDeleted
+        - event: LimitSellOrderExecuted(indexed address,indexed address,uint256,bytes32)
+          handler: handleLimitSellOrderExecuted
+        - event: LimitSellOrderExecutionFailed(indexed address,indexed address,bytes)
+          handler: handleLimitSellOrderExecutionFailed
+        - event: LimitBuyOrderSet(indexed address,indexed address,(uint256,uint256,uint256,address,uint64))
+          handler: handleLimitBuyOrderSet
+        - event: LimitBuyOrderDeleted(indexed address,indexed address)
+          handler: handleLimitBuyOrderDeleted
+        - event: LimitBuyOrderExecuted(indexed address,indexed address,uint256)
+          handler: handleLimitBuyOrderExecuted
+        - event: LimitBuyOrderExecutionFailed(indexed address,indexed address,bytes)
+          handler: handleLimitBuyOrderExecutionFailed
+        - event: LimitSellOrderFeeSet(uint256)
+          handler: handleLimitSellOrderFeeSet
+        - event: AuthorizedCallerSet(indexed address,bool)
+          handler: handleAuthorizedCallerSet
+        - event: OwnershipTransferred(indexed address,indexed address)
+          handler: handleOwnershipTransferred
+      file: ./src/mirror-limit-order-manager.ts

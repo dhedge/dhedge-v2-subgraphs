@@ -1,0 +1,129 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "caller", "type": "address" },
+      { "indexed": false, "internalType": "bool", "name": "authorized", "type": "bool" }
+    ],
+    "name": "AuthorizedCallerSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" }
+    ],
+    "name": "LimitBuyOrderDeleted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" },
+      { "indexed": false, "internalType": "uint256", "name": "usdcAmount", "type": "uint256" }
+    ],
+    "name": "LimitBuyOrderExecuted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" },
+      { "indexed": false, "internalType": "bytes", "name": "reason", "type": "bytes" }
+    ],
+    "name": "LimitBuyOrderExecutionFailed",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" },
+      {
+        "components": [
+          { "internalType": "uint256", "name": "amount", "type": "uint256" },
+          { "internalType": "uint256", "name": "lowerPriceD18", "type": "uint256" },
+          { "internalType": "uint256", "name": "upperPriceD18", "type": "uint256" },
+          { "internalType": "address", "name": "hyperEvmAccount", "type": "address" },
+          { "internalType": "uint64", "name": "pricingAssetId", "type": "uint64" }
+        ],
+        "indexed": false,
+        "internalType": "struct MirrorLimitOrderManager.LimitOrder",
+        "name": "order",
+        "type": "tuple"
+      }
+    ],
+    "name": "LimitBuyOrderSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" }
+    ],
+    "name": "LimitSellOrderDeleted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" },
+      { "indexed": false, "internalType": "uint256", "name": "amount", "type": "uint256" },
+      { "indexed": false, "internalType": "bytes32", "name": "guid", "type": "bytes32" }
+    ],
+    "name": "LimitSellOrderExecuted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" },
+      { "indexed": false, "internalType": "bytes", "name": "reason", "type": "bytes" }
+    ],
+    "name": "LimitSellOrderExecutionFailed",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [{ "indexed": false, "internalType": "uint256", "name": "fee", "type": "uint256" }],
+    "name": "LimitSellOrderFeeSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "vault", "type": "address" },
+      {
+        "components": [
+          { "internalType": "uint256", "name": "amount", "type": "uint256" },
+          { "internalType": "uint256", "name": "lowerPriceD18", "type": "uint256" },
+          { "internalType": "uint256", "name": "upperPriceD18", "type": "uint256" },
+          { "internalType": "address", "name": "hyperEvmAccount", "type": "address" },
+          { "internalType": "uint64", "name": "pricingAssetId", "type": "uint64" }
+        ],
+        "indexed": false,
+        "internalType": "struct MirrorLimitOrderManager.LimitOrder",
+        "name": "order",
+        "type": "tuple"
+      }
+    ],
+    "name": "LimitSellOrderSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "previousOwner", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "newOwner", "type": "address" }
+    ],
+    "name": "OwnershipTransferred",
+    "type": "event"
+  }
+]

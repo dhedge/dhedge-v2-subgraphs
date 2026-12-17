@@ -1,0 +1,153 @@
+enum MirrorLimitOrderSide {
+  SELL
+  BUY
+}
+
+enum MirrorLimitOrderStatus {
+  OPEN
+  EXECUTED
+  DELETED_BY_USER
+  DELETED_BY_KEEPER
+}
+
+enum MirrorLimitOrderEventType {
+  PLACED
+  MODIFIED
+  EXECUTED
+  EXECUTION_FAILED
+  DELETED
+}
+
+"One limit order, from the call that placed it to its execution or deletion"
+type MirrorLimitOrder @entity(immutable: false) {
+  "{side}-{vault}-{user}-{index}"
+  id: ID!
+  side: MirrorLimitOrderSide!
+  user: Bytes!
+  vault: Bytes!
+  "Position among the orders this user placed on this side of this vault, from 1"
+  index: Int!
+  status: MirrorLimitOrderStatus!
+
+  "Most to trade: mirror tokens (18 decimals) of a sell, USDC (6 decimals) of a buy"
+  amount: BigInt!
+  "USD price of the pricing asset. A sell executes at or below it (stop-loss, 0 for none); a buy only at or above it"
+  lowerPriceD18: BigInt!
+  "USD price of the pricing asset. A sell executes at or above it (take-profit, max uint256 for none); a buy only at or below it"
+  upperPriceD18: BigInt!
+  "Account that controls the claim a failed order becomes on HyperEVM"
+  hyperEvmAccount: Bytes!
+  "Hyperliquid asset id of the perp the two prices refer to"
+  pricingAssetId: BigInt!
+  "Native token a new sell order paid the manager's owner; null for a buy"
+  feePaid: BigInt
+
+  modificationCount: Int!
+  failedExecutionCount: Int!
+
+  "Traded on execution: mirror tokens redeemed by a sell, USDC deposited by a buy"
+  executedAmount: BigInt
+  "LayerZero guid of a sell's redemption, which the redeem handler's events on HyperEVM index"
+  guid: Bytes
+  keeper: Bytes
+  "Keeper's terms of a sell, from the call data; null when the keeper did not call the manager directly"
+  minUsdcOut: BigInt
+  bridgeFee: BigInt
+  nativeFee: BigInt
+  "Keeper's terms of a buy, from the call data"
+  minShares: BigInt
+  bridgeFeeBps: Int
+  "HyperEVM timestamp after which the withdrawal or deposit is not attempted"
+  executionDeadline: BigInt
+
+  transactionHashCreated: Bytes!
+  blockNumberCreated: Int!
+  timeCreated: BigInt!
+  transactionHashUpdated: Bytes!
+  blockNumberUpdated: Int!
+  timeUpdated: BigInt!
+  transactionHashClosed: Bytes
+  blockNumberClosed: Int
+  timeClosed: BigInt
+
+  events: [MirrorLimitOrderEvent!]! @derivedFrom(field: "order")
+}
+
+"One log of the manager about an order"
+type MirrorLimitOrderEvent @entity(immutable: true) {
+  id: ID!
+  "Null when the log names no open order: a keeper's attempt on an order already closed"
+  order: MirrorLimitOrder
+  type: MirrorLimitOrderEventType!
+  side: MirrorLimitOrderSide!
+  user: Bytes!
+  vault: Bytes!
+
+  "Terms set by PLACED and MODIFIED"
+  amount: BigInt
+  lowerPriceD18: BigInt
+  upperPriceD18: BigInt
+  hyperEvmAccount: Bytes
+  pricingAssetId: BigInt
+
+  "EXECUTED"
+  executedAmount: BigInt
+  guid: Bytes
+
+  "Revert data of EXECUTION_FAILED"
+  reason: Bytes
+
+  "Transaction sender"
+  sender: Bytes!
+  transactionHash: Bytes!
+  logIndex: Int!
+  blockNumber: Int!
+  time: BigInt!
+}
+
+type MirrorLimitOrderManager @entity(immutable: false) {
+  "Manager address"
+  id: ID!
+  owner: Bytes
+  limitSellOrderFee: BigInt!
+}
+
+type MirrorLimitOrderKeeper @entity(immutable: false) {
+  "Keeper address"
+  id: ID!
+  authorized: Boolean!
+  blockNumberUpdated: Int!
+  timeUpdated: BigInt!
+}
+
+type MirrorAuthorizedCallerSet @entity(immutable: true) {
+  id: ID!
+  caller: Bytes!
+  authorized: Boolean!
+  transactionHash: Bytes!
+  blockNumber: Int!
+  time: BigInt!
+}
+
+type MirrorLimitSellOrderFeeSet @entity(immutable: true) {
+  id: ID!
+  fee: BigInt!
+  transactionHash: Bytes!
+  blockNumber: Int!
+  time: BigInt!
+}
+
+type MirrorOwnershipTransferred @entity(immutable: true) {
+  id: ID!
+  previousOwner: Bytes!
+  newOwner: Bytes!
+  transactionHash: Bytes!
+  blockNumber: Int!
+  time: BigInt!
+}
+
+type _MirrorLimitOrderCounter @entity(immutable: false) {
+  "{side}-{vault}-{user}"
+  id: ID!
+  count: Int!
+}

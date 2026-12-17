@@ -1,6 +1,8 @@
 build/
 node_modules/
 generated/
+tests/.bin/
+tests/.latest.json
 
 .env
 subgraph.yaml
