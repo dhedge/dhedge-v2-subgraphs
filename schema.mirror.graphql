@@ -50,7 +50,7 @@ type MirrorLimitOrder @entity(immutable: false) {
   "LayerZero guid of a sell's redemption, which the redeem handler's events on HyperEVM index"
   guid: Bytes
   keeper: Bytes
-  "Keeper's terms of a sell, from the call data; null when the keeper did not call the manager directly"
+  "Keeper's terms of a sell, from the call data; null when the keeper did not call the manager directly or named the order more than once"
   minUsdcOut: BigInt
   bridgeFee: BigInt
   nativeFee: BigInt
