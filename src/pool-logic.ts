@@ -27,6 +27,7 @@ import {
   ExitFeeMinted,
   ReferralFeeMinted,
   Investment,
+  Pool,
   _ReferralFeeMintedCache,
   _ReferralFeeCounter,
 } from '../generated/schema';
@@ -144,8 +145,14 @@ export function handleTransactionExecuted(
     event.transaction.hash.toHex() + '-' + event.logIndex.toString()
   );
   let id = dataSource.address().toHexString();
-  let pool = instantiatePool(id, event.params.pool, event);
-  pool.save();
+  // A trade copies only the pool's names, so it reads the stored pool without contract calls.
+  // handleManagerUpdated keeps managerName current for vaults from PoolFactoryMoonlight;
+  // vaults from the older PoolFactory refresh it on deposits and withdrawals.
+  let pool = Pool.load(id);
+  if (!pool) {
+    pool = instantiatePool(id, event.params.pool, event);
+    pool.save();
+  }
 
   entity.managerName = pool.managerName;
   entity.poolName = pool.name;
